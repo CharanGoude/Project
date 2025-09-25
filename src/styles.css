@@ -1,0 +1,481 @@
+/* General Layout */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(120deg, #f7fafc 0%, #e0f7fa 100%);
+  color: #222;
+}
+.App {
+  min-height: 100vh;
+}
+
+/* Theme colors */
+:root {
+  --primary: #38bdf8;
+  --secondary: #a7f3d0;
+  --accent: #fbbf24;
+  --bg-card: #fff;
+  --bg-hover: #f0fdfb;
+  --shadow: 0 4px 24px rgba(56,189,248,0.08);
+}
+
+/* Header */
+.header {
+  background: #f0fdfb;
+  box-shadow: 0 2px 8px rgba(56,189,248,0.04);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+.header-user {
+  margin-right: 15px;
+  color: #555;
+}
+
+/* Buttons */
+.button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+.button:hover {
+  background: var(--accent);
+  color: #222;
+}
+.button-secondary {
+  background: var(--secondary);
+  color: #222;
+}
+.button-secondary:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal {
+  background: #fff;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  min-width: 320px;
+  max-width: 400px;
+}
+.modal-title {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  color: #0d9488;
+}
+.modal-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Card */
+.ngo-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  padding: 24px 18px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ngo-card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #0d9488;
+  margin-bottom: 8px;
+}
+.ngo-card-desc {
+  color: #555;
+  margin-bottom: 12px;
+}
+.ngo-card-funds {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+.ngo-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Details Page */
+.ngo-details-container {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  padding: 32px 24px;
+  margin: 32px auto;
+  max-width: 600px;
+}
+.ngo-details-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0d9488;
+  margin-bottom: 12px;
+}
+.ngo-details-desc {
+  color: #555;
+  margin-bottom: 16px;
+}
+.ngo-details-funds {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+.ngo-details-donations-title {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: #0d9488;
+}
+.ngo-details-donations-list {
+  list-style: none;
+  padding: 0;
+}
+.ngo-details-donation-item {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+/* Dashboard Layout */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+.dashboard-content {
+  flex: 1;
+  padding: 32px 24px;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.dashboard-donations, .dashboard-profile, .dashboard-logout {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 24px 18px;
+  margin-bottom: 24px;
+}
+
+/* Login Screen */
+.login-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  background: #e0f2f1;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  margin: 32px auto;
+  max-width: 500px;
+  padding: 32px 24px;
+}
+.login-screen h1 {
+  font-size: 2.2rem;
+  color: #0d9488;
+  margin-bottom: 12px;
+}
+.login-screen p {
+  color: #555;
+  margin-bottom: 24px;
+}
+
+/* Attractive login background and glass effect */
+.login-bg {
+  min-height: 100vh;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+.login-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-glass {
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  border-radius: 18px;
+  padding: 40px 32px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25);
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto;
+  color: #fff;
+  text-align: center;
+}
+.login-glass h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+.login-glass p {
+  margin-bottom: 28px;
+  color: #e0e0e0;
+}
+.login-glass .button {
+  margin-bottom: 10px;
+}
+
+/* NGO Dashboard List Styles */
+.ngo-dashboard-list-bg {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f7fafc 0%, #e0f7fa 100%);
+  padding: 0;
+}
+.ngo-dashboard-list {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+.ngo-dashboard-title {
+  font-size: 2rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 32px;
+  text-align: center;
+}
+.ngo-dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+.ngo-dashboard-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ngo-dashboard-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.ngo-dashboard-card-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 10px;
+  font-size: 0.98rem;
+  color: var(--primary);
+}
+.ngo-dashboard-card-desc {
+  color: #555;
+  margin-bottom: 12px;
+}
+.ngo-dashboard-card-funds {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+.ngo-dashboard-card-donations {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+.ngo-dashboard-card-donations li {
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+/* Donation Modal */
+.donation-modal {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 40px 32px 32px 32px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  color: #222;
+  text-align: center;
+}
+.donation-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #64748b;
+  cursor: pointer;
+}
+.donation-type-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.donation-type-btn {
+  background: #e0e7ef;
+  color: #0d9488;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.donation-type-btn.active {
+  background: #0d9488;
+  color: #fff;
+}
+.donation-form-fields {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Donor Page Styles */
+.donor-header {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+  color: #222;
+  padding: 48px 0 32px 0;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.donor-header-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+.donor-header-tagline {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 0;
+  color: #555;
+}
+.donor-ngos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin: 40px 0;
+}
+.donor-ngo-card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+}
+.donor-ngo-card:hover {
+  box-shadow: 0 8px 32px rgba(56,189,248,0.18);
+  transform: translateY(-4px) scale(1.03);
+  background: var(--bg-hover);
+}
+.donor-ngo-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border: 3px solid var(--primary);
+}
+.donor-ngo-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.donor-ngo-badge {
+  background: var(--secondary);
+  color: #222;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 4px 12px;
+  margin-bottom: 10px;
+  display: inline-block;
+  transition: background 0.2s, color 0.2s;
+}
+.donor-ngo-card:hover .donor-ngo-badge {
+  background: var(--accent);
+  color: #fff;
+}
+.donor-ngo-desc {
+  color: #555;
+  margin-bottom: 16px;
+}
+.donor-ngo-funds {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+.donor-ngo-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.donor-ngo-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(56,189,248,0.10);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.donor-ngo-btn:hover {
+  background: var(--accent);
+  color: #222;
+  box-shadow: 0 4px 16px rgba(56,189,248,0.18);
+  transform: scale(1.07);
+}
